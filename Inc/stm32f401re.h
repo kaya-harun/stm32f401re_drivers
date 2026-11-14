@@ -227,5 +227,6 @@ struct SysTick_RegMap
 #include "stm32f401re_i2c.h"
 #include "stm32f401re_uart.h"
 #include "stm32f401re_ll_rcc.h"
+#include "stm32f401re_ll_systick.h"
 
 #endif /* INC_STM32F401RE_H_ */
