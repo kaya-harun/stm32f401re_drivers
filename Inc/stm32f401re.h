@@ -146,6 +146,18 @@ struct UART_RegMap
 };
 
 /**
+ * @brief SysTick register map structure.
+ */
+typedef struct SysTick_RegMap SysTick_RegMap;
+struct SysTick_RegMap
+{
+	volatile uint32_t CSR;
+	volatile uint32_t RVR;
+	volatile uint32_t CVR;
+	volatile uint32_t CALIB;
+};
+
+/**
  * @defgroup Peripheral_Pointers Peripheral pointer macros
  * @{
  */
@@ -165,6 +177,7 @@ struct UART_RegMap
 #define UART1	((UART_RegMap*)0x40011000U)
 #define UART2	((UART_RegMap*)0x40004400u)
 #define UART6	((UART_RegMap*)0x40011400U)
+#define SYST	((SysTick_RegMap*)0xE000E010U)
 /**
  * @}
  */
