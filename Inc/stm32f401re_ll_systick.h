@@ -55,4 +55,13 @@
 								SYST->CSR &= ~(0x1U << 2);	\
 						}while(0)
 
+/**
+ * @brief SysTick interrupt priority configuration macro
+ */
+#define SYST_PRIORITY_SET(PRIO)		do															\
+        							{															\
+										(*(volatile uint32_t *)0xE000ED20U) &= ~(0xFFU << 24);	\
+										(*(volatile uint32_t *)0xE000ED20U) |= PRIO << 28;		\
+        							}while(0)
+
 #endif /* INC_STM32F401RE_LL_SYSTICK_H_ */
