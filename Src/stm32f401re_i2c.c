@@ -17,6 +17,8 @@ I2C_Error I2C_Transfer_Pol(I2C_Handle *handle, uint8_t *dataPtr, uint32_t dataLe
 	handle->dataPtr = dataPtr;
 	handle->trgAddr = trgAddr;
 
+	handle->I2CX->CR1 |= 0x1U << 10;
+
 	handle->I2CX->CR1 |= 0x1U << 8; //START
 
 	while(!(handle->I2CX->SR1 & 0x1U)); //Check SB
@@ -65,6 +67,59 @@ I2C_Error I2C_Transfer_Pol(I2C_Handle *handle, uint8_t *dataPtr, uint32_t dataLe
 
 	while(!((handle->I2CX->SR1 >> 2) & 	0x1U)); //Check BTF
 	handle->I2CX->CR1 |= 0x1U << 9; //STOP
+	return I2C_Error_No;
+}
+
+I2C_Error I2C_Receive_Pol(I2C_Handle *handle, uint8_t *dataPtr, uint32_t dataLength, uint8_t trgAddr)
+{
+	uint32_t temp;
+
+	handle->dataLength = dataLength;
+	handle->dataPtr = dataPtr;
+	handle->trgAddr = trgAddr;
+
+	handle->I2CX->CR1 |= 0x1U << 8; //START
+
+	while(!(handle->I2CX->SR1 & 0x1U)); //Check SB
+	handle->I2CX->DR = (trgAddr << 1) | 0x1U; //Send target address
+	while(!((handle->I2CX->SR1 >> 1) & 0x1U)) //Check ADDR
+	{
+		if((handle->I2CX->SR1 >> 10) & 0x1U) //Check AF
+		{
+			handle->I2CX->CR1 |= 0x1U << 9; //STOP
+			handle->I2CX->SR1 &= ~(1U << 10); //Clear AF
+			return I2C_Error_NACK;
+		}
+	}
+
+	if(handle->dataLength == 1)
+	{
+		handle->I2CX->CR1 &= ~(0x1U << 10); //Disable ACK
+		temp = handle->I2CX->SR2;
+		handle->I2CX->CR1 |= 0x1U << 9;
+		while(!((handle->I2CX->SR1 >> 6) & 0x1U));
+		*(handle->dataPtr) = handle->I2CX->DR;
+	}
+	else
+	{
+		temp = handle->I2CX->SR2;
+
+		while(handle->dataLength > 0)
+		{
+			while(!((handle->I2CX->SR1 >> 6) & 0x1U));
+			*(handle->dataPtr) = handle->I2CX->DR;
+			(handle->dataLength)--;
+			(handle->dataPtr)++;
+
+			if(handle->dataLength == 1)
+			{
+				handle->I2CX->CR1 &= ~(0x1U << 10);
+				handle->I2CX->CR1 |= 0x1U << 9;
+			}
+		}
+	}
+
+	(void)temp;
 	return I2C_Error_No;
 }
 
