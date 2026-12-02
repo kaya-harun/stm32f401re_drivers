@@ -8,6 +8,8 @@
 #ifndef INC_STM32F401RE_LL_SYSTICK_H_
 #define INC_STM32F401RE_LL_SYSTICK_H_
 
+#include "stm32f401re.h"
+
 /**
  * @defgroup SYST_CLK_X Systick clock options
  * @{
@@ -63,5 +65,9 @@
 										(*(volatile uint32_t *)0xE000ED20U) &= ~(0xFFU << 24);	\
 										(*(volatile uint32_t *)0xE000ED20U) |= PRIO << 28;		\
         							}while(0)
+
+void Systick_IRQ_Handle();
+void Systick_Init();
+void Delay(uint32_t delay);
 
 #endif /* INC_STM32F401RE_LL_SYSTICK_H_ */
