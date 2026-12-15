@@ -1,0 +1,208 @@
+
+There are no discarded input sections
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00080000         xr
+SRAM             0x20000000         0x00018000         rw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+                0x08001614                        __data_lma_start__ = LOADADDR (.data)
+                0x20018000                        __stack_top__ = (ORIGIN (SRAM) + LENGTH (SRAM))
+
+.text           0x08000000     0x1614
+                0x08000000                        . = ALIGN (0x4)
+ *(.vector_table)
+ .vector_table  0x08000000      0x194 ../startup/stm32f401re_st.o
+                0x08000000                vector_table
+ *(.text)
+ .text          0x08000194      0x670 ../src/stm32f401re_gpio.o
+                0x08000194                GPIO_Init
+                0x080004b4                GPIO_Deinit
+                0x08000740                GPIO_Write
+                0x08000788                GPIO_Read
+                0x080007b0                GPIO_Toggle
+                0x080007d8                GPIO_IRQ_Handle
+ .text          0x08000804      0x6a8 ../src/stm32f401re_i2c.o
+                0x08000804                I2C_Init
+                0x08000866                I2C_Transfer_Pol
+                0x080009fa                I2C_Receive_Pol
+                0x08000b5a                I2C_Start_Transfer_It
+                0x08000cd8                I2C_IRQ_EV_Handle
+                0x08000df4                I2C_IRQ_ER_Handle
+ .text          0x08000eac       0xbc ../src/stm32f401re_systick.o
+                0x08000eac                Systick_IRQ_Handle
+                0x08000edc                Systick_Init
+                0x08000f3c                Delay
+ .text          0x08000f68      0x614 ../src/stm32f401re_uart.o
+                0x08000f68                UART_Init
+                0x080010a0                UART_Transfer_Pol
+                0x08001150                UART_Receive_Pol
+                0x080011f0                UART_Start_Transfer_It
+                0x080012f4                UART_Start_Receive_It
+                0x080013e8                UART_IRQ_Handle
+ .text          0x0800157c       0x88 ../startup/stm32f401re_st.o
+                0x0800157c                FLASH_Handler
+                0x0800157c                SVCall_Handler
+                0x0800157c                DMA2_Stream7_Handler
+                0x0800157c                Systick_Handler
+                0x0800157c                HardFault_Handler
+                0x0800157c                DMA2_Stream3_Handler
+                0x0800157c                PendSV_Handler
+                0x0800157c                NMI_Handler
+                0x0800157c                EXTI15_10_Handler
+                0x0800157c                ADC_Handler
+                0x0800157c                I2C1_EV_Handler
+                0x0800157c                I2C3_ER_Handler
+                0x0800157c                WWDG_Handler
+                0x0800157c                EXTI4_Handler
+                0x0800157c                I2C3_EV_Handler
+                0x0800157c                DMA1_Stream1_Handler
+                0x0800157c                DMA2_Stream4_Handler
+                0x0800157c                DMA1_Stream7_Handler
+                0x0800157c                OTG_FS_Handler
+                0x0800157c                TIM1_BRK_TIM9_Handler
+                0x0800157c                I2C1_ER_Handler
+                0x0800157c                EXTI16_Handler
+                0x0800157c                DMA1_Stream3_Handler
+                0x0800157c                UsageFault_Handler
+                0x0800157c                TIM1_UP_TIM10_Handler
+                0x0800157c                TIM1_CC_Handler
+                0x0800157c                I2C2_ER_Handler
+                0x0800157c                USART6_Handler
+                0x0800157c                DMA1_Stream0_Handler
+                0x0800157c                EXTI17_Handler
+                0x0800157c                EXTI1_Handler
+                0x0800157c                EXTI3_Handler
+                0x0800157c                EXTI2_Handler
+                0x0800157c                EXTI9_5_Handler
+                0x0800157c                TIM2_Handler
+                0x0800157c                USART1_Handler
+                0x0800157c                TIM3_Handler
+                0x0800157c                DMA2_Stream6_Handler
+                0x0800157c                Default_Handler
+                0x0800157c                TIM1_TRG_COM_TIM11_Handler
+                0x0800157c                TIM4_Handler
+                0x0800157c                SPI2_Handler
+                0x0800157c                DMA2_Stream1_Handler
+                0x0800157c                DMA1_Stream2_Handler
+                0x0800157c                EXTI22_Handler
+                0x0800157c                MemManage_Handler
+                0x0800157c                EXTI0_Handler
+                0x0800157c                DMA2_Stream5_Handler
+                0x0800157c                DMA1_Stream6_Handler
+                0x0800157c                SDIO_Handler
+                0x0800157c                USART2_Handler
+                0x0800157c                SPI1_Handler
+                0x0800157c                I2C2_EV_Handler
+                0x0800157c                DMA2_Stream2_Handler
+                0x0800157c                SPI3_Handler
+                0x0800157c                DMA2_Stream0_Handler
+                0x0800157c                RCC_Handler
+                0x0800157c                EXTI18_Handler
+                0x0800157c                DMA1_Stream5_Handler
+                0x0800157c                TIM5_Handler
+                0x0800157c                FPU_Handler
+                0x0800157c                BusFault_Handler
+                0x0800157c                DMA1_Stream4_Handler
+                0x0800157c                DebugMonitor_Handler
+                0x0800157c                SPI4_Handler
+                0x0800157c                EXTI21_Handler
+                0x08001584                Reset_Handler
+ .text          0x08001604        0xe ../app/main.o
+                0x08001604                main
+                0x08001614                        . = ALIGN (0x4)
+ *fill*         0x08001612        0x2 
+
+.glue_7         0x08001614        0x0
+ .glue_7        0x08001614        0x0 linker stubs
+
+.glue_7t        0x08001614        0x0
+ .glue_7t       0x08001614        0x0 linker stubs
+
+.vfp11_veneer   0x08001614        0x0
+ .vfp11_veneer  0x08001614        0x0 linker stubs
+
+.v4_bx          0x08001614        0x0
+ .v4_bx         0x08001614        0x0 linker stubs
+
+.iplt           0x08001614        0x0
+ .iplt          0x08001614        0x0 ../src/stm32f401re_systick.o
+
+.rel.dyn        0x08001614        0x0
+ .rel.iplt      0x08001614        0x0 ../src/stm32f401re_systick.o
+
+.rodata         0x08001614        0x0
+                0x08001614                        . = ALIGN (0x4)
+ *(.rodata)
+                0x08001614                        . = ALIGN (0x4)
+
+.data           0x20000000        0x0 load address 0x08001614
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        __data_start__ = .
+ *(.data)
+ .data          0x20000000        0x0 ../src/stm32f401re_gpio.o
+ .data          0x20000000        0x0 ../src/stm32f401re_i2c.o
+ .data          0x20000000        0x0 ../src/stm32f401re_systick.o
+ .data          0x20000000        0x0 ../src/stm32f401re_uart.o
+ .data          0x20000000        0x0 ../startup/stm32f401re_st.o
+ .data          0x20000000        0x0 ../app/main.o
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        __data_end__ = .
+
+.igot.plt       0x20000000        0x0 load address 0x08001614
+ .igot.plt      0x20000000        0x0 ../src/stm32f401re_systick.o
+
+.bss            0x20000000        0x4 load address 0x08001614
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        __bss_start__ = .
+ *(.bss)
+ .bss           0x20000000        0x0 ../src/stm32f401re_gpio.o
+ .bss           0x20000000        0x0 ../src/stm32f401re_i2c.o
+ .bss           0x20000000        0x4 ../src/stm32f401re_systick.o
+                0x20000000                systemTick
+ .bss           0x20000004        0x0 ../src/stm32f401re_uart.o
+ .bss           0x20000004        0x0 ../startup/stm32f401re_st.o
+ .bss           0x20000004        0x0 ../app/main.o
+                0x20000004                        . = ALIGN (0x4)
+                0x20000004                        __bss_end__ = .
+LOAD ../src/stm32f401re_gpio.o
+LOAD ../src/stm32f401re_i2c.o
+LOAD ../src/stm32f401re_systick.o
+LOAD ../src/stm32f401re_uart.o
+LOAD ../startup/stm32f401re_st.o
+LOAD ../app/main.o
+OUTPUT(final.elf elf32-littlearm)
+LOAD linker stubs
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 ../src/stm32f401re_gpio.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../src/stm32f401re_i2c.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../src/stm32f401re_systick.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../src/stm32f401re_uart.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../startup/stm32f401re_st.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 ../app/main.o
+                                 0x27 (size before relaxing)
+
+.ARM.attributes
+                0x00000000       0x2e
+ .ARM.attributes
+                0x00000000       0x2e ../src/stm32f401re_gpio.o
+ .ARM.attributes
+                0x0000002e       0x2e ../src/stm32f401re_i2c.o
+ .ARM.attributes
+                0x0000005c       0x2e ../src/stm32f401re_systick.o
+ .ARM.attributes
+                0x0000008a       0x2e ../src/stm32f401re_uart.o
+ .ARM.attributes
+                0x000000b8       0x2e ../startup/stm32f401re_st.o
+ .ARM.attributes
+                0x000000e6       0x2e ../app/main.o
