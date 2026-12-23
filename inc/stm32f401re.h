@@ -148,6 +148,22 @@ typedef struct SysTick_RegMap
 }SysTick_RegMap;
 
 /**
+ * \brief SPI peripheral register map.
+ */
+typedef struct SPI_RegMap
+{
+	volatile uint32_t SPI_CR1;	/**< Control 1 */
+	volatile uint32_t SPI_CR2;	/**< Control 2 */
+	volatile uint32_t SPI_SR;	/**< Status */
+	volatile uint32_t SPI_DR;	/**< Data */
+	volatile uint32_t SPI_CRCPR;	/**< CRC polynomial */
+	volatile uint32_t SPI_RXCRCR;	/**< RX CRC */
+	volatile uint32_t SPI_TXCRCR;	/**< TX CRC */
+	volatile uint32_t SPI_I2SCFGR;	/**< Configuration */
+	volatile uint32_t SPI_I2SPR;	/**< Prescaler */
+}SPI_RegMap;
+
+/**
  * \defgroup 	Peripheral_Pointers Peripheral Pointers
  * \brief 	Peripheral pointers.
  * @{
@@ -169,6 +185,10 @@ typedef struct SysTick_RegMap
 #define UART2		((UART_RegMap*)0x40004400u)		/**< UART2 Pointer */
 #define UART6		((UART_RegMap*)0x40011400U)		/**< UART6 pointer */
 #define SYST		((SysTick_RegMap*)0xE000E010U)		/**< SYSTICK pointer */
+#define SPI1		((SPI_RegMap*)0x40013000)		/**< SPI1 pointer */
+#define SPI2		((SPI_RegMap*)0x40003800)		/**< SPI2 pointer */
+#define SPI3		((SPI_RegMap*)0x40003C00)		/**< SPI3 pointer */
+#define SPI4		((SPI_RegMap*)0x40013400)		/**< SPI4 pointer */
 /**
  * @}
  */
@@ -191,6 +211,10 @@ typedef struct SysTick_RegMap
 #define UART1_CLK_EN()		(RCC->APB2ENR |= 0x1U << 4)		/**< UART1 clock enable */
 #define UART2_CLK_EN()		(RCC->APB1ENR |= 0x1U << 17)		/**< UART2 clock enable */
 #define UART6_CLK_EN()		(RCC->APB2ENR |= 0x1U << 5)		/**< UART6 clock enable */
+#define SPI1_CLK_EN()		(RCC->APB2ENR |= 0x1U << 12)		/**< SPI1 clock enable */
+#define SPI2_CLK_EN()		(RCC->APB1ENR |= 0x1U << 14)		/**< SPI2 clock enable */
+#define SPI3_CLK_EN()		(RCC->APB1ENR |= 0x1U << 15)		/**< SPI3 clock enable */
+#define SPI4_CLK_EN()		(RCC->APB2ENR |= 0x1U << 13)		/**< SPI4 clock enable */
 /**
  * @}
  */
@@ -222,5 +246,6 @@ typedef struct SysTick_RegMap
 #include "stm32f401re_uart.h"
 #include "stm32f401re_ll_rcc.h"
 #include "stm32f401re_ll_systick.h"
+#include "stm32f401re_spi.h"
 
 #endif /* INC_STM32F401RE_H_ */
