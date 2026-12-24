@@ -10,6 +10,17 @@
 #include "stm32f401re.h"
 
 /**
+ * \defgroup SPI_Typedefs SPI typedefs
+ * \brief SPI Typedefs
+ *@{
+ */
+typedef uint32_t SPI_Priority;	/**< Priority */
+/**
+ * @}
+ */
+
+
+/**
  * \brief Prescaler configurations.
  */
 typedef enum
@@ -25,11 +36,23 @@ typedef enum
 }SPI_BAUD;
 
 /**
+ * \brief IRQ numbers.
+ */
+typedef enum
+{
+	SPI_IRQ_SPI1 = 0x23,
+	SPI_IRQ_SPI2 = 0x24,
+	SPI_IRQ_SPI3 = 0x33, 
+	SPI_IRQ_SPI4 = 0x54
+}SPI_IRQ_Number;
+
+/**
  * \brief Peripheral configuration structure.
  */
 typedef struct SPI_Conf
 {
-	SPI_BAUD baud;	/**< Prescaler configurations (see \ref SPI_BAUD) */
+	SPI_BAUD baud;			/**< Prescaler configurations (see \ref SPI_BAUD) */
+	SPI_Priority priority;		/**< Priority */
 }SPI_Conf;
 
 /**
@@ -61,5 +84,25 @@ void SPI_Init(SPI_Handle *handle);
  *
  */
 void SPI_Transfer(SPI_Handle *handle, uint8_t *dataPtr1, uint8_t *dataPtr2, uint32_t dataLength);
+
+/**
+ * \brief Polling transfer API.
+ *
+ * \param handle 	Pointer to the handle of the peripheral to be used (see \ref SPI_Handle).
+ * \param dataPtr1	Pointer to the start of the data to be transferred.
+ * \param dataPtr2	Pointer to the start of the memory to be used to receiveed.
+ * \param dataLength	Size of the data to be transferred.
+ * \param IRQNumber	IRQ number of the peripheral (see \ref SPI_IRQ_Number).
+ *
+ */
+void SPI_Start_Transfer_It(SPI_Handle *handle, uint8_t *dataPtr1, uint8_t *dataPtr2, uint32_t dataLength, SPI_IRQ_Number IRQNumber);
+
+/**
+ * \brief Interrupt handler API.
+ *
+ * \param handle 	Pointer to the handle of the peripheral to be used (see \ref SPI_Handle).
+ * \param IRQNumber	IRQ number of the peripheral (see \ref SPI_IRQ_Number).
+ */
+void SPI_IRQ_Handle(SPI_Handle *handle, SPI_IRQ_Number IRQNumber);
 
 #endif /* INC_STM32F401RE_SPI_H_ */
