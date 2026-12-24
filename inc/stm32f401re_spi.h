@@ -1,0 +1,54 @@
+/**
+ * \file stm32f401re_spi.h
+ * \brief STM32F401RE SPI peripheral header
+ * \date 23.12.2026
+ */
+
+#ifndef INC_STM32F401RE_SPI_H_
+#define INC_STM32F401RE_SPI_H_
+
+#include "stm32f401re.h"
+
+/**
+ * \brief Prescaler configurations.
+ */
+typedef enum
+{
+	SPI_BAUD_2,
+	SPI_BAUD_4,
+	SPI_BAUD_8,
+	SPI_BAUD_16,
+	SPI_BAUD_32,
+	SPI_BAUD_64,
+	SPI_BAUD_128,
+	SPI_BAUD_256
+}SPI_BAUD;
+
+/**
+ * \brief Peripheral configuration structure.
+ */
+typedef struct SPI_Conf
+{
+	SPI_BAUD baud;	/**< Prescaler configurations (see \ref SPI_BAUD) */
+}SPI_Conf;
+
+/**
+ * \brief Peripheral handle structure.
+ */
+typedef struct SPI_Handle
+{
+	SPI_RegMap *SPIX;	/**< Peripheral pointer (see \ref Peripheral_Pointers) */
+	SPI_Conf *config;	/**< Configuration structure pointer (see \ref SPI_Conf) */
+	uint8_t *dataPtr1;	/**< DO NOT CONFIGURE */
+	uint8_t *dataPtr2;	/**< DO NOT CONFIGURE */
+	uint32_t dataLength;	/**< DO NOT CONFIGURE */
+}SPI_Handle;
+
+/**
+ * \brief Peripheral initialization API.
+ *
+ * \param handle 	Pointer to the handle of the peripheral to be used (see \ref SPI_Handle).
+ */
+void SPI_Init(SPI_Handle *handle);
+
+#endif /* INC_STM32F401RE_SPI_H_ */
