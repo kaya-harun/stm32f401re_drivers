@@ -152,15 +152,15 @@ typedef struct SysTick_RegMap
  */
 typedef struct SPI_RegMap
 {
-	volatile uint32_t SPI_CR1;	/**< Control 1 */
-	volatile uint32_t SPI_CR2;	/**< Control 2 */
-	volatile uint32_t SPI_SR;	/**< Status */
-	volatile uint32_t SPI_DR;	/**< Data */
-	volatile uint32_t SPI_CRCPR;	/**< CRC polynomial */
-	volatile uint32_t SPI_RXCRCR;	/**< RX CRC */
-	volatile uint32_t SPI_TXCRCR;	/**< TX CRC */
-	volatile uint32_t SPI_I2SCFGR;	/**< Configuration */
-	volatile uint32_t SPI_I2SPR;	/**< Prescaler */
+	volatile uint32_t CR1;		/**< Control 1 */
+	volatile uint32_t CR2;		/**< Control 2 */
+	volatile uint32_t SR;		/**< Status */
+	volatile uint32_t DR;		/**< Data */
+	volatile uint32_t CRCPR;	/**< CRC polynomial */
+	volatile uint32_t RXCRCR;	/**< RX CRC */
+	volatile uint32_t TXCRCR;	/**< TX CRC */
+	volatile uint32_t I2SCFGR;	/**< Configuration */
+	volatile uint32_t I2SPR;	/**< Prescaler */
 }SPI_RegMap;
 
 /**
