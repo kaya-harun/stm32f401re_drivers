@@ -51,4 +51,15 @@ typedef struct SPI_Handle
  */
 void SPI_Init(SPI_Handle *handle);
 
+/**
+ * \brief Polling transfer API.
+ *
+ * \param handle 	Pointer to the handle of the peripheral to be used (see \ref SPI_Handle).
+ * \param dataPtr1	Pointer to the start of the data to be transferred.
+ * \param dataPtr2	Pointer to the start of the memory to be used to receiveed.
+ * \param dataLength	Size of the data to be transferred.
+ *
+ */
+void SPI_Transfer(SPI_Handle *handle, uint8_t *dataPtr1, uint8_t *dataPtr2, uint32_t dataLength);
+
 #endif /* INC_STM32F401RE_SPI_H_ */
